@@ -45,6 +45,7 @@ const menuItems = [
 const Sidebar = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [open, setOpen] = React.useState(false);
 
   const handleLogout = async () => {
     try {
@@ -58,19 +59,28 @@ const Sidebar = () => {
   };
 
   return (
-    <Drawer
-      sx={{
-        width: drawerWidth,
-        flexShrink: 0,
-        '& .MuiDrawer-paper': {
+    <>
+      {/* Hover zone at the extreme left to reveal sidebar */}
+      <Box
+        sx={{ position: 'fixed', left: 0, top: 0, bottom: 0, width: 10, zIndex: 1200 }}
+        onMouseEnter={() => setOpen(true)}
+      />
+      <Drawer
+        sx={{
           width: drawerWidth,
-          boxSizing: 'border-box',
-        },
-      }}
-      variant="permanent"
-      anchor="left"
-    >
-      <Box sx={{ p: 2, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          flexShrink: 0,
+          '& .MuiDrawer-paper': {
+            width: drawerWidth,
+            boxSizing: 'border-box',
+          },
+        }}
+        variant="temporary"
+        anchor="left"
+        open={open}
+        onClose={() => setOpen(false)}
+        ModalProps={{ keepMounted: true }}
+      >
+      <Box sx={{ p: 2, display: 'flex', alignItems: 'center', justifyContent: 'center' }} onMouseLeave={() => setOpen(false)}>
         <Typography variant="h6" component="div" sx={{ fontWeight: 'bold' }}>
           WSP Admin Panel
         </Typography>
@@ -102,6 +112,7 @@ const Sidebar = () => {
         </ListItem>
       </List>
     </Drawer>
+    </>
   );
 };
 

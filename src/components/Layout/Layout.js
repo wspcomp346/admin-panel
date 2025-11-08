@@ -8,9 +8,9 @@ const drawerWidth = 240;
 const Layout = ({ children }) => {
   return (
     <Box sx={{ display: 'flex' }}>
-      <AppBar
+  <AppBar
         position="fixed"
-        sx={{ width: `calc(100% - ${drawerWidth}px)`, ml: `${drawerWidth}px` }}
+        sx={{ width: '100%', ml: 0 }}
       >
         <Toolbar>
           <Typography variant="h6" noWrap component="div">
